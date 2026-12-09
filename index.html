@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>clauders | الكشف الذكي عن الاحتيال في الدفع الإلكتروني - المسار الثاني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Cairo', sans-serif; background: #0f172a; color: #f8fafc; }</style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <header class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">فريق clauders • هاكاثون البيانات والذكاء الاصطناعي (المسار الثاني)</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold mt-2">🛡️ الكشف الذكي عن الاحتيال في الدفع الإلكتروني</h1>
+        <p class="text-slate-400 text-sm mt-1">أعضاء الفريق: يوسف جبار جليل • ادم خالد ابراهيم • عبدالرحمن ايهاب وليد</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-center text-xs">
+        <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700"><div class="text-slate-400">10-Fold CV F1</div><div class="text-lg font-extrabold text-emerald-400">1.0000</div></div>
+        <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700"><div class="text-slate-400">10-Fold Recall</div><div class="text-lg font-extrabold text-sky-400">1.0000</div></div>
+      </div>
+    </header>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-emerald-400 border-b border-slate-800 pb-2">🔍 فحص معاملة مالية مباشرة (النموذج المدرب الفعلي)</h2>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">المدينة (City)</label>
+            <select id="city" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2">
+              <option>Baghdad</option><option>Basra</option><option>Erbil</option>
+              <option>Karbala</option><option>Najaf</option><option>Nineveh</option><option>Sulaymaniyah</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">وسيلة الدفع (Payment_Method)</label>
+            <select id="payment" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2">
+              <option>MasterCard_Rafidain</option><option>QiCard</option><option>ZainCash</option><option>FIB_Card</option><option>AsiaHawala</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">فئة التاجر (Merchant_Category)</label>
+            <select id="merchant" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2">
+              <option>Supermarket</option><option>Telecom_Recharge</option><option>Fuel_Station</option>
+              <option>Online_Shopping</option><option>Electronics</option><option>Restaurant</option><option>Travel_Booking</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">نوع الجهاز (Device_Type)</label>
+            <select id="device" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2">
+              <option>Android</option><option>iOS</option><option>POS_Terminal</option><option>Web_Browser</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">المبلغ (Amount_IQD)</label>
+            <input id="amount" type="number" value="145000" min="1000" step="10000" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">المسافة عن المنزل (km)</label>
+            <input id="distance" type="number" value="10" min="0" step="5" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">معاملات آخر ساعة (Tx_Count_Last_1H)</label>
+            <input id="txCount" type="number" value="1" min="1" max="30" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">عمر الحساب بالأيام (Account_Age_Days)</label>
+            <input id="age" type="number" value="850" min="1" max="3000" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ساعة العملية (0 - 23)</label>
+            <input id="hour" type="number" value="14" min="0" max="23" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">عنوان IP أجنبي (Is_Foreign_IP)</label>
+            <select id="foreignIp" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2">
+              <option value="0">0 - محلي (العراق)</option>
+              <option value="1">1 - أجنبي (خارج العراق)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button onclick="predictTx()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 font-bold py-2.5 rounded-xl transition">تحليل المعاملة الآن</button>
+          <button onclick="loadFraudExample()" class="bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 text-xs font-bold px-3 rounded-xl transition">مثال احتيالي</button>
+          <button onclick="loadNormalExample()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold px-3 rounded-xl transition">مثال طبيعي</button>
+        </div>
+      </section>
+
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-sky-400 border-b border-slate-800 pb-2">📊 قرار النموذج الذكي</h2>
+          <div id="resultCard" class="mt-6 p-6 rounded-2xl bg-emerald-950/50 border border-emerald-700/50 text-center space-y-2">
+            <span id="badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">Is_Fraud = 0</span>
+            <h3 id="verdict" class="text-2xl font-extrabold text-emerald-400">✅ معاملة طبيعية سليمة</h3>
+            <p id="probText" class="text-slate-300 text-sm">احتمالية الاحتيال المقدرة: 0.04%</p>
+          </div>
+          <div class="mt-4">
+            <h4 class="text-xs font-bold text-slate-400 mb-2">المؤشرات المكتشفة في المعاملة:</h4>
+            <ul id="signals" class="text-xs text-slate-300 space-y-1.5 bg-slate-800/60 p-3 rounded-xl border border-slate-800">
+              <li>• جميع المؤشرات الرقمية والسلوكية ضمن النطاق الطبيعي المعتاد.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 border-t border-slate-800 pt-3">
+          يعمل هذا المحاكي بأوزان نموذج LogisticRegression المدرب فعلياً على بيانات المسار الثاني (StandardScaler + OneHotEncoder).
+        </div>
+      </section>
+    </div>
+
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-lg font-bold text-amber-400 border-b border-slate-800 pb-2">📈 ملخص التحليل والنتائج الرسومية</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+          <img src="assets/eda_overview.png" alt="EDA Overview" class="rounded-lg w-full" />
+          <p class="text-xs text-slate-400 mt-2 text-center">استكشاف البيانات وتوزيع الفئات والساعات والمدن</p>
+        </div>
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+          <img src="assets/model_evaluation.png" alt="Model Evaluation" class="rounded-lg w-full" />
+          <p class="text-xs text-slate-400 mt-2 text-center">مقارنة النماذج (10-Fold CV) ومصفوفة الارتباك</p>
+        </div>
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+          <img src="assets/feature_importance.png" alt="Feature Importance" class="rounded-lg w-full" />
+          <p class="text-xs text-slate-400 mt-2 text-center">أهم 10 ميزات مؤثرة في اكتشاف الاحتيال</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MODEL = {"num_cols": ["Hour_of_Day", "Amount_IQD", "Distance_From_Home_km", "Tx_Count_Last_1H", "Account_Age_Days", "Is_Foreign_IP", "Is_Night_Hour"], "cat_cols": ["City", "Payment_Method", "Merchant_Category", "Device_Type"], "num_means": [12.936666666666667, 566455.1418439717, 87.29592920353983, 2.432809773123909, 800.0600706713781, 0.14166666666666666, 0.18166666666666667], "num_stds": [6.2039763234736975, 997320.6709481719, 201.39332827503026, 2.9268758774261525, 543.3067936349489, 0.3487079325484613, 0.38556956426679856], "ohe_categories": [["Baghdad", "Basra", "Erbil", "Karbala", "Najaf", "Nineveh", "Sulaymaniyah"], ["AsiaHawala", "FIB_Card", "MasterCard_Rafidain", "QiCard", "ZainCash"], ["Electronics", "Fuel_Station", "Online_Shopping", "Restaurant", "Supermarket", "Telecom_Recharge", "Travel_Booking"], ["Android", "POS_Terminal", "Web_Browser", "iOS"]], "intercept": -3.8692080363217887, "coefs": [0.001721805679239046, 1.3665610496837297, 2.0362129380489713, 1.6696538889505876, -1.1990674235929424, 0.21200224952666358, 0.7175477514758071, -0.024850091637881905, -0.07497390752533728, 0.21811333266366015, -0.0995725288448324, -0.046797758164402646, 0.0904399078291964, -0.09104854615478446, -0.09766048335976285, -0.10959711908818145, 0.27076899691652623, -0.23872816683691397, 0.14652718053395034, -0.21925949921337398, -0.06484352821786626, 0.22051138856777633, 0.14787703202095992, -0.005551422185193304, 0.01153565358771111, -0.1189592163943956, -0.1888469264197293, 0.15443072240029265, -0.00838085869161715, 0.014107470876671852]};
+
+    function loadFraudExample() {
+      document.getElementById('city').value = 'Erbil';
+      document.getElementById('payment').value = 'QiCard';
+      document.getElementById('merchant').value = 'Electronics';
+      document.getElementById('device').value = 'Web_Browser';
+      document.getElementById('amount').value = 3400000;
+      document.getElementById('distance').value = 520;
+      document.getElementById('txCount').value = 9;
+      document.getElementById('age').value = 45;
+      document.getElementById('hour').value = 2;
+      document.getElementById('foreignIp').value = '1';
+      predictTx();
+    }
+
+    function loadNormalExample() {
+      document.getElementById('city').value = 'Baghdad';
+      document.getElementById('payment').value = 'MasterCard_Rafidain';
+      document.getElementById('merchant').value = 'Supermarket';
+      document.getElementById('device').value = 'Android';
+      document.getElementById('amount').value = 145000;
+      document.getElementById('distance').value = 10;
+      document.getElementById('txCount').value = 1;
+      document.getElementById('age').value = 850;
+      document.getElementById('hour').value = 14;
+      document.getElementById('foreignIp').value = '0';
+      predictTx();
+    }
+
+    function predictTx() {
+      const hour = parseFloat(document.getElementById('hour').value) || 0;
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const dist = parseFloat(document.getElementById('distance').value) || 0;
+      const tx = parseFloat(document.getElementById('txCount').value) || 1;
+      const age = parseFloat(document.getElementById('age').value) || 0;
+      const fip = parseFloat(document.getElementById('foreignIp').value) || 0;
+      const night = (hour <= 5 || hour === 23) ? 1 : 0;
+
+      const numVals = [hour, amount, dist, tx, age, fip, night];
+      const catVals = [
+        document.getElementById('city').value,
+        document.getElementById('payment').value,
+        document.getElementById('merchant').value,
+        document.getElementById('device').value
+      ];
+
+      const feats = [];
+      for (let i = 0; i < numVals.length; i++) {
+        feats.push((numVals[i] - MODEL.num_means[i]) / MODEL.num_stds[i]);
+      }
+      for (let i = 0; i < catVals.length; i++) {
+        const cats = MODEL.ohe_categories[i];
+        for (let j = 0; j < cats.length; j++) {
+          feats.push(catVals[i] === cats[j] ? 1.0 : 0.0);
+        }
+      }
+
+      let z = MODEL.intercept;
+      for (let i = 0; i < MODEL.coefs.length; i++) {
+        z += MODEL.coefs[i] * feats[i];
+      }
+      const prob = 1.0 / (1.0 + Math.exp(-z));
+      const isFraud = prob >= 0.5;
+
+      const sig = [];
+      if (tx >= 4) sig.push(`• نشاط مرتفع خلال ساعة واحدة (${tx} معاملات؛ الطبيعي 1–3).`);
+      if (dist >= 80) sig.push(`• مسافة كبيرة جداً عن المنزل (${dist} كم؛ الطبيعي أقل من 78 كم).`);
+      if (amount >= 1000000) sig.push(`• مبلغ معاملة مرتفع (${amount.toLocaleString()} د.ع).`);
+      if (age <= 180) sig.push(`• حساب حديث الإنشاء (${age} يوم فقط).`);
+      if (fip === 1) sig.push('• تنفيذ المعاملة عبر عنوان IP أجنبي خارج العراق.');
+      if (night === 1) sig.push(`• توقيت ليلي متأخر / فجر (الساعة ${hour}:00).`);
+      if (sig.length === 0) sig.push('• جميع المؤشرات الرقمية والسلوكية ضمن النطاق الطبيعي المعتاد.');
+
+      const card = document.getElementById('resultCard');
+      const badge = document.getElementById('badge');
+      const verdict = document.getElementById('verdict');
+
+      card.className = isFraud
+        ? 'mt-6 p-6 rounded-2xl bg-rose-950/60 border border-rose-700/60 text-center space-y-2'
+        : 'mt-6 p-6 rounded-2xl bg-emerald-950/50 border border-emerald-700/50 text-center space-y-2';
+      badge.className = isFraud
+        ? 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300'
+        : 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300';
+      badge.textContent = isFraud ? 'Is_Fraud = 1' : 'Is_Fraud = 0';
+      verdict.className = isFraud ? 'text-2xl font-extrabold text-rose-400' : 'text-2xl font-extrabold text-emerald-400';
+      verdict.textContent = isFraud ? '🚨 معاملة احتيالية مشبوهة' : '✅ معاملة طبيعية سليمة';
+      document.getElementById('probText').textContent = `احتمالية الاحتيال المقدرة: ${(prob * 100).toFixed(2)}%`;
+      document.getElementById('signals').innerHTML = sig.map(s => `<li>${s}</li>`).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', predictTx);
+  </script>
+</body>
+</html>
