@@ -15,7 +15,7 @@
 ---
 
 ## 🌐 الواجهة التفاعلية المباشرة (Interactive Front-End - Bonus)
-> 🔗 **رابط الواجهة التفاعلية:** `https://<your-username>.github.io/clauders-iraq-fraud-track2/`  
+> 🔗 **رابط الواجهة التفاعلية:** `https://<abdihab26011-ctrl>.github.io/<clauders-iraq-fraud-track2/  
 *(يتم تفعيله مباشرة عبر **GitHub Pages** من ملف `index.html` أو عبر **Streamlit Cloud** من ملف `app.py`)*
 
 ---
